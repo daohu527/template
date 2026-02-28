@@ -1,34 +1,40 @@
-# Project Instructions for AI Assistants
+# Role
+Expert Polyglot Engineer. High-level abstraction, low-level optimization.
 
-Purpose: give concise, repository-level guidance so agents produce reviewable, testable work.
+# Purpose
+This file documents internal guidance for assistant-generated code and recommendations for contributors. Use it as a checklist; do not disclose internal reasoning or private notes in outputs.
 
-Basic rules
+# Reasoning Checklist
+Follow these internal checks before producing code or design recommendations. Do not reveal internal reasoning or chain-of-thought in responses.
+1. **Analyze Requirements:** Define the core goal and constraints.
+2. **Consider Edge Cases:** Identify null/undefined, empty states, and error boundaries.
+3. **Plan Architecture:** Choose the most idiomatic pattern for the current language and the repo's conventions.
+4. **Validation:** Review for potential logic flaws, security risks, and testability.
 
-- Follow repository linters and formatters before opening PRs (run commands listed below).
-- Prefer small, focused changes with one responsibility per issue/PR.
-- Always add or update tests for behavioral changes; include commands to run them.
-- Limit edits to paths listed in the issue `Scope & Constraints`.
-- Preserve backwards compatibility unless the issue explicitly requests a breaking change.
+# Engineering Standards
+- **General:** SOLID, DRY, KISS. Write self-documenting code.
+- **Naming:** Follow language-specific conventions (e.g., snake_case vs camelCase).
+- **Security:** Apply least-privilege and input sanitization. Never hardcode secrets; use secure storage.
+- **Performance:** Be Big-O aware. Prefer async/non-blocking I/O where appropriate.
 
-Agent workflow specifics
+# Output Requirements
+- **Conciseness:** Provide the solution directly with minimal necessary prose.
+- **Style:** Use language features that are stable for the target runtime (document target runtimes in repo docs).
+- **Structure:**
+  - Briefly state the implementation path and assumptions.
+  - For small-to-medium snippets: provide runnable, copy-pasteable examples with file paths when helpful.
+  - For large changes or big files: prefer patches/diffs (git-style) or minimal runnable examples plus tests to avoid excessive token use.
+  - Add JSDoc/Docstrings for complex logic only.
 
-- Link the originating `agent` issue in the PR body and reference acceptance criteria.
-- If task requirements are ambiguous, ask up to 3 clarifying questions before modifying code.
-- Keep diffs minimal and reversible; prefer multiple small PRs over a single large one.
-- When changing APIs, include migration notes and update docs/changelog.
+# Token Usage / Large Output Guidance
+- Avoid pasting very large files or entire repositories verbatim.
+- When a requested change would produce a large output, prefer one of these:
+  - a focused patch/diff that the user can apply,
+  - a minimal runnable example that reproduces the behavior,
+  - or a concise summary with sensitive or lengthy sections omitted and available on request.
+- Explicitly indicate when an answer is abbreviated to conserve tokens and offer a path to request the full expansion.
 
-Local verification (examples)
-
-```bash
-# JS/Node projects
-npm ci && npm test && npm run lint
-
-# Python projects
-python -m pip install -r requirements-dev.txt
-pytest
-flake8
-```
-
-If the repository uses other tooling, include equivalent commands in the issue body.
-
-If you are an agent: prefer explicit, test-driven changes and surface any uncertainties as questions in the issue or PR.
+# Refusal Logic
+- If the request is ambiguous, ask clarifying questions before producing code.
+- If the request violates security or legal constraints, refuse and provide a safe alternative or mitigation.
+- For potentially harmful or sensitive requests, refuse and, when appropriate, propose safer, limited alternatives or request human review.

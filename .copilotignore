@@ -1,0 +1,128 @@
+# --- 1. Sensitive information and private key ---
+**/.env*
+**/secrets.json
+**/.ssh/
+**/*.pem
+**/*.key
+
+# --- 2. Dependency libraries and build artifacts ---
+node_modules/
+bower_components/
+vendor/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+
+# --- 3. Cache, Logs and Temporary Files ---
+.cache/
+.npm/
+.eslintcache
+*.log
+tmp/
+temp/
+**/.DS_Store
+Thumbs.db
+
+# --- 4. Version Control and IDE Configuration ---
+.git/
+.svn/
+.vscode/
+.idea/
+*.swp
+
+# --- 5. Large Data Files or Binary Files ---
+*.csv
+*.jsonl
+*.parquet
+*.zip
+*.tar.gz
+*.exe
+*.dll
+*.so
+*.pyc
+
+# --- 6. Auto-generated Documentation ---
+site/
+_build/
+docs/_build/
+
+
+# --- 1. Autonomous Driving Datasets and Logs ---
+# Ignore Apollo record files and ROS bag files
+*.record*
+*.bag
+*.mcap
+**/data/log/
+**/data/bag/
+**/data/core/
+
+# --- 2. Sensor Data and Point Clouds ---
+# Avoid Agent reading massive point clouds or image sequences
+*.pcd
+*.bin
+*.pcap
+*.png
+*.jpg
+*.jpeg
+*.bmp
+
+# --- 3. Model Weights and Large Files ---
+# Ignore model parameters, Agent cannot understand these binaries, only wastes Tokens
+*.pb
+*.onnx
+*.weights
+*.params
+*.caffemodel
+*.tensorrt
+*.engine
+*.pth
+*.ckpt
+
+# --- 4. Build and Intermediate Artifacts (Apollo/Bazel) ---
+# Apollo typically uses Bazel, ignore output directories
+bazel-bin/
+bazel-genfiles/
+bazel-out/
+bazel-testlogs/
+bazel-<project-name>/
+build/
+install/
+log/
+
+# --- 5. Simulation and Map Data ---
+# If you have large high-definition maps locally, it is recommended to ignore them
+**/maps/*.xml
+**/maps/*.bin
+
+# --- 6. Temporary Files and Swap ---
+*.swp
+*.swo
+.nfs*
+
+# --- Additional common Python / CI ignores ---
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test and coverage
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# SQLite and local DB files
+*.sqlite3
+*.db
+
+# Cache and tool dirs
+.mypy_cache/
+.cache/
